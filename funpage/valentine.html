@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #ff3e6c;
+    font-size: 26px;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 15px 0;
+  }
+
+  input {
+    width: 85%;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  button {
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 8px;
+    transition: 0.2s;
+  }
+
+  .yes {
+    background: #ff3e6c;
+    color: white;
+  }
+
+  .start {
+    background: #ff3e6c;
+    color: white;
+  }
+
+  .no {
+    background: #ddd;
+    position: absolute;
+  }
+
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+
+  /* GIF size limit */
+  #gifContainer {
+    max-width: 250px;
+    max-height: 250px;
+    margin: 15px auto;
+    display: none;
+  }
+
+  #gifContainer iframe {
+    width: 250px !important;
+    height: 250px !important;
+    border-radius: 15px;
+  }
+
+  #loveMessage {
+    display: none;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+
+  <!-- Name Input Section -->
+  <div id="nameSection">
+    <h1>Enter your Name 💖</h1>
+    <input type="text" id="nameInput" placeholder="Type her name here...">
+    <br>
+    <button class="start" onclick="setName()">Start 💘</button>
+  </div>
+
+  <!-- Valentine Section -->
+  <div id="valentineSection" style="display:none;">
+    <h1>Hey <span id="herName" style="color:#ff3e6c;"></span> ❤️</h1>
+
+    <p id="question">
+      Will you be my Valentine and go on a date with me? 🌹
+    </p>
+
+    <button class="yes" id="yesBtn" onclick="sayYes()">Yes 💕</button>
+    <button class="no" id="noBtn">No 🙈</button>
+
+    <!-- Sweet Message -->
+    <div id="loveMessage">
+      <h2 style="color:#ff3e6c;">💖 You’re my Valentine 💖</h2>
+      <p style="font-size:16px;">
+        Thank you for choosing me ❤️<br>
+        You just made my Valentine’s Day truly special.<br>
+        I promise smiles, memories, and a lot of care 🌹✨
+      </p>
+    </div>
+
+    <!-- GIF -->
+    <div id="gifContainer">
+      <div class="tenor-gif-embed"
+        data-postid="17061687"
+        data-share-method="host"
+        data-aspect-ratio="1"
+        data-width="100%">
+        <a href="https://tenor.com/view/yes-baby-shout-yell-cheer-gif-17061687">
+          Yes Baby GIF
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Set Name
+  function setName() {
+    const name = document.getElementById("nameInput").value.trim();
+    if (name === "") {
+      alert("Please enter a name ❤️");
+      return;
+    }
+    document.getElementById("herName").innerText = name;
+    document.getElementById("nameSection").style.display = "none";
+    document.getElementById("valentineSection").style.display = "block";
+  }
+
+  // YES click
+  function sayYes() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+    document.getElementById("loveMessage").style.display = "block";
+    document.getElementById("gifContainer").style.display = "block";
+  }
+
+  // NO button runs but stays inside card
+  const noBtn = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+
+  document.addEventListener("mouseover", (e) => {
+    if (e.target === noBtn) {
+      const maxX = card.clientWidth - noBtn.offsetWidth - 10;
+      const maxY = card.clientHeight - noBtn.offsetHeight - 10;
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+  });
+
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+</body>
+</html>
+
+
+
+
